@@ -19,6 +19,11 @@ pnpm-debug.log*
 # macos
 .DS_Store
 
+# internal design/session artifacts (kept local, not published)
+session.txt
+DESIGN-HANDOFF.md
+DESIGN-MANIFEST.json
+
 .od-skills/
 
 # editor

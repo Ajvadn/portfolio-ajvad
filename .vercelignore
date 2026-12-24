@@ -1,0 +1,9 @@
+# Allowlist mode: ignore everything at the project root, then allow only the live site.
+# This keeps internal files (src/, README, lockfiles, design handoff, session notes, etc.) out of deployments.
+/*
+!index.html
+!favicon.ico
+!robots.txt
+!sitemap.xml
+!public
+!vercel.json

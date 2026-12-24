@@ -15,8 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Stage static site
+        run: |
+          mkdir -p _site
+          cp index.html favicon.ico robots.txt sitemap.xml _site/
+          cp -R public _site/public
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
       - id: deployment
         uses: actions/deploy-pages@v4

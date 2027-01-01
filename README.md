@@ -28,6 +28,7 @@ A dark, terminal-styled portfolio showcasing bug bounty work, Hall of Fame recog
 ## ⚡ Highlights
 
 - **14+ confirmed findings** and **9× Hall of Fame** recognition across Com Olho and Bugcrowd:
+  - **Com Olho profile:** Global Rank 74 · #3 in Kerala · Top 1% · 88 reports · 64.79% acceptance
   - **Com Olho:** IndiGo, Omega Healthcare Management Services, PayU, Maruti Suzuki India Limited, Max Healthcare, Sai Life Sciences, Nykaa
   - **Bugcrowd:** NASA Vulnerability Disclosure Program, Home Depot Vulnerability Disclosure Engagement
 - **Bugcrowd badges:** Hall of Fame · Submission Shogun Level 3 · Bounty Bee Level 2

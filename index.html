@@ -82,7 +82,6 @@
 }
 </script>
 
-<link rel="preload" href="public/fonts/lmmono8-regular.otf" as="font" type="font/otf" crossorigin>
 <link rel="preload" href="public/fonts/lmmonolt10-bold.otf" as="font" type="font/otf" crossorigin>
 <noscript><style>.reveal,.reveal-stagger>*{opacity:1!important;transform:none!important}</style></noscript>
 <style>
@@ -91,7 +90,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('public/fonts/lmmono8-regular.otf') format('opentype');
+  src: url('public/fonts/lmmonolt10-bold.otf') format('opentype');
 }
 @font-face {
   font-family: 'Latin Modern Mono';
@@ -105,7 +104,7 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url('public/fonts/lmmono10-italic.otf') format('opentype');
+  src: url('public/fonts/lmmonolt10-bold.otf') format('opentype');
 }
 
 :root {
@@ -125,7 +124,7 @@
   --accent-glow: color-mix(in oklch, var(--accent) 40%, transparent);
 
   --font-display: 'Latin Modern Mono', 'LM Mono 8', ui-monospace, monospace;
-  --font-body:    -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-body:    'Latin Modern Mono', 'LM Mono 8', ui-monospace, monospace;
   --font-mono:    'Latin Modern Mono', 'LM Mono 8', ui-monospace, monospace;
 
   --fs-h1: clamp(44px, 7vw, 88px);
@@ -148,6 +147,7 @@ body {
   color: var(--fg);
   font-family: var(--font-body);
   font-size: var(--fs-body);
+  font-weight: 700;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -272,7 +272,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .section { padding-block: clamp(56px, 10vw, 120px); }
 .section-label {
   display: inline-flex; align-items: center; gap: 12px;
-  font-family: var(--font-mono); font-size: 11px; font-weight: 600; line-height: 1.4;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1.4;
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--dim);
   margin: 0 0 24px;
 }
@@ -506,7 +506,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 .hero-proof b {
   color: var(--accent-ink);
-  font-weight: 400;
+  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   margin-right: 6px;
@@ -644,7 +644,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 .terminal-output strong {
   color: var(--fg);
-  font-weight: 400;
+  font-weight: 700;
 }
 .terminal-bullet {
   color: var(--accent-ink);

@@ -31,6 +31,7 @@ A dark, terminal-styled portfolio showcasing bug bounty work, Hall of Fame recog
   - **Com Olho profile:** Global Rank 74 · #3 in Kerala · Top 1% · 88 reports · 64.79% acceptance
   - **Com Olho:** IndiGo, Omega Healthcare Management Services, PayU, Maruti Suzuki India Limited, Max Healthcare, Sai Life Sciences, Nykaa
   - **Bugcrowd:** NASA Vulnerability Disclosure Program, Home Depot Vulnerability Disclosure Engagement
+- **Com Olho spotlight:** Featured on LinkedIn as one of the **Top 3 Researchers (Kerala)** at **Rank #3** ([view post](https://www.linkedin.com/posts/com-olho_ethicalhacking-bugbounty-cybersecurity-activity-7512786486048485376-XK1b))
 - **Bugcrowd badges:** Hall of Fame · Submission Shogun Level 3 · Bounty Bee Level 2
 - **NCIIPC acknowledgment** for 2 vulnerabilities in Indian Government websites
 - **Certifications:** EC-Council Certified Ethical Hacker (CEH, Aug 2025) · Google Cybersecurity Certificate (Dec 2025)

@@ -58,6 +58,12 @@
     "addressRegion": "Kerala",
     "addressCountry": "IN"
   },
+  "subjectOf": {
+    "@type": "SocialMediaPosting",
+    "url": "https://www.linkedin.com/posts/com-olho_ethicalhacking-bugbounty-cybersecurity-activity-7512786486048485376-XK1b",
+    "name": "Com Olho — Top 3 Researchers (Kerala)",
+    "datePublished": "2026-10-05"
+  },
   "sameAs": [
     "https://github.com/Ajvadn",
     "https://www.linkedin.com/in/ajvad-n/",
@@ -791,6 +797,90 @@ h1, h2, h3, h4 { text-wrap: balance; }
   .edu-head { flex-direction: column; gap: 4px; }
 }
 
+/* ─── featured LinkedIn recognition ─── */
+.featured-post {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.featured-post:hover {
+  background: var(--elevated);
+  border-color: rgba(143,143,255,0.34);
+}
+.featured-post:hover .featured-post-title { color: var(--accent-ink); }
+.featured-post:hover .featured-post-media img { transform: scale(1.035); }
+.featured-post-media {
+  display: block;
+  width: 200px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #1a1033;
+}
+.featured-post-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.featured-post-body { display: block; min-width: 0; }
+.featured-post-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px; letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  margin-bottom: 8px;
+}
+.featured-post-title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(19px, 2vw, 25px); font-weight: 700;
+  line-height: 1.25; color: var(--fg);
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+.featured-post-desc {
+  display: block;
+  font-size: 14px; line-height: 1.65;
+  color: var(--muted);
+  margin-bottom: 12px;
+  max-width: 62ch;
+}
+.featured-post-foot {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.featured-post-cta {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono); font-size: 12px;
+  color: var(--accent2);
+  text-decoration: underline; text-underline-offset: 4px;
+  text-decoration-color: rgba(0,229,255,0.35);
+}
+.featured-post-date {
+  font-family: var(--font-mono); font-size: 11px; color: var(--dim);
+}
+
+@media (max-width: 640px) {
+  .featured-post {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 14px; align-items: start;
+    padding: 14px;
+  }
+  .featured-post-media { width: 104px; }
+  .featured-post-kicker { font-size: 9.5px; margin-bottom: 6px; }
+  .featured-post-title { font-size: 17px; margin-bottom: 6px; }
+  .featured-post-desc { font-size: 13px; line-height: 1.55; margin-bottom: 10px; }
+  .featured-post-cta { font-size: 11.5px; }
+}
+
 /* ─── ═══ ACHIEVEMENTS ═══ ─── */
 .achievements-list { display: flex; flex-direction: column; gap: 2px; }
 .achievement-item {
@@ -1404,6 +1494,20 @@ h1, h2, h3, h4 { text-wrap: balance; }
 <section id="achievements" class="section" data-od-id="achievements">
   <div class="container">
     <h2 class="section-label"><span class="label-accent">04</span> Achievements</h2>
+    <a class="featured-post" href="https://www.linkedin.com/posts/com-olho_ethicalhacking-bugbounty-cybersecurity-activity-7512786486048485376-XK1b" target="_blank" rel="noopener noreferrer">
+      <span class="featured-post-media">
+        <img src="public/images/comolho-top3-kerala.jpg" alt="Com Olho Spotlight on Indian Researchers graphic: Top 3 Researchers (Kerala) — Akhil C.D. #1, Sainul Abid NV #2, Ajvad N #3" width="1080" height="1080" loading="lazy" decoding="async">
+      </span>
+      <span class="featured-post-body">
+        <span class="featured-post-kicker">Com Olho · LinkedIn spotlight</span>
+        <span class="featured-post-title">Top 3 Researchers (Kerala) — Rank #3</span>
+        <span class="featured-post-desc">Featured by Com Olho in its Spotlight on Indian Researchers series as one of Kerala's top three researchers, alongside Akhil C.D. (#1) and Sainul Abid NV (#2).</span>
+        <span class="featured-post-foot">
+          <span class="featured-post-cta">View post on LinkedIn <svg class="ext-ico" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+          <span class="featured-post-date">Oct 2026</span>
+        </span>
+      </span>
+    </a>
     <div class="achievements-list reveal-stagger">
       <div class="achievement-item">
         <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>

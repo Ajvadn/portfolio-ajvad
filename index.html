@@ -22,13 +22,13 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AJVAD N. — Cybersecurity Analyst and Bug Bounty Hunter. 14+ confirmed findings, 9x Hall of Fame across Com Olho and Bugcrowd, 50K+ rupees in bounties.">
+<meta property="og:image:alt" content="AJVAD N. — Cybersecurity Analyst and Bug Bounty Hunter. 14+ confirmed findings, 9x Hall of Fame across Com Olho and Bugcrowd, 46,200 rupees in confirmed bounties.">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AJVAD N. — Cybersecurity Analyst &amp; Bug Bounty Hunter">
 <meta name="twitter:description" content="Bug bounty hunter with 14+ confirmed findings and 9× Hall of Fame recognition — NASA VDP, Home Depot, IndiGo, PayU, Max Healthcare, Nykaa and more.">
 <meta name="twitter:image" content="https://portfolio-ajvad-n.vercel.app/public/images/og.png">
-<meta name="twitter:image:alt" content="AJVAD N. — Cybersecurity Analyst and Bug Bounty Hunter. 14+ confirmed findings, 9x Hall of Fame across Com Olho and Bugcrowd, 50K+ rupees in bounties.">
+<meta name="twitter:image:alt" content="AJVAD N. — Cybersecurity Analyst and Bug Bounty Hunter. 14+ confirmed findings, 9x Hall of Fame across Com Olho and Bugcrowd, 46,200 rupees in confirmed bounties.">
 
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
   "url": "https://portfolio-ajvad-n.vercel.app/",
   "image": "https://portfolio-ajvad-n.vercel.app/public/images/profile.jpg",
   "jobTitle": "Cybersecurity Analyst & Bug Bounty Hunter",
-  "description": "Bug bounty hunter with 14+ confirmed findings across Indian and global platforms. Ranked #3 in Kerala and Top 1% on Com Olho (Global Rank 74, 88 reports, 64.79% acceptance). Recognized in 9 Hall of Fame programs across Com Olho and Bugcrowd, including NASA VDP, Home Depot, IndiGo, Omega Healthcare Management Services, PayU, Maruti Suzuki, Max Healthcare, Sai Life Sciences, and Nykaa.",
+  "description": "Bug bounty hunter with 14+ confirmed findings across Indian and global platforms, including ₹46,200 in confirmed bounty payouts. Ranked #3 in Kerala and Top 1% on Com Olho (Global Rank 74, 88 reports, 64.79% acceptance). Recognized in 9 Hall of Fame programs across Com Olho and Bugcrowd, including NASA VDP, Home Depot, IndiGo, Omega Healthcare Management Services, PayU, Maruti Suzuki, Max Healthcare, Sai Life Sciences, and Nykaa.",
   "award": [
     "Hall of Fame — IndiGo Security Reward Program",
     "Hall of Fame — Omega Healthcare Responsible Disclosure Program",
@@ -1020,10 +1020,61 @@ h1, h2, h3, h4 { text-wrap: balance; }
   font-family: var(--font-mono); font-size: 11px; font-weight: 700;
   letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
 }
-.extra-grid {
+.bounty-panel {
+  margin-top: 20px;
+  padding: clamp(16px, 2vw, 22px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.bounty-badge {
+  border-color: rgba(16,185,129,0.35);
+  background: rgba(16,185,129,0.14);
+  color: #34d399;
+}
+.bounty-grid {
+  list-style: none; margin: 0; padding: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
+.bounty-card {
+  display: flex; flex-direction: column;
+  padding: 15px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.bounty-card.has-thumb {
+  display: grid; grid-template-columns: minmax(0, 1fr) 104px;
+  gap: 14px; align-items: center;
+}
+.bounty-body { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.bounty-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 8px;
+}
+.bounty-program {
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.bounty-amount {
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  color: #34d399; white-space: nowrap;
+}
+.bounty-title {
+  font-family: var(--font-display); font-size: 14px; font-weight: 700;
+  line-height: 1.5; color: var(--fg); margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+.bounty-foot {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px; margin-top: auto;
+  font-family: var(--font-mono); font-size: 10.5px; color: var(--dim);
+}
+.bounty-foot .severity { margin-bottom: 0; }
+.bounty-date { margin-left: auto; white-space: nowrap; }
+.bounty-card .bounty-thumb { width: 104px; height: 70px; align-self: center; }
 .extra-card {
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   gap: 16px; align-items: start;
@@ -1067,19 +1118,22 @@ h1, h2, h3, h4 { text-wrap: balance; }
 @media (max-width: 820px) {
   .hof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hof-card:last-child { grid-column: 1 / -1; }
+  .bounty-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 540px) {
   .hof-head { flex-direction: column; gap: 10px; }
   .hof-grid { grid-template-columns: 1fr; }
   .hof-card { min-height: 0; }
   .hof-card:last-child { grid-column: auto; }
-  .extra-grid { grid-template-columns: 1fr; }
   .extra-card {
     grid-template-columns: minmax(0, 1fr) 84px;
     gap: 12px; padding: 14px;
   }
   .extra-card.no-thumb { grid-template-columns: minmax(0, 1fr); }
   .extra-card .achievement-thumb { width: 84px; height: 60px; }
+  .bounty-card { padding: 14px; }
+  .bounty-card.has-thumb { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .bounty-card .bounty-thumb { width: 84px; height: 60px; margin-left: auto; }
 }
 
 /* ─── ═══ PROJECTS ═══ ─── */
@@ -1440,9 +1494,9 @@ h1, h2, h3, h4 { text-wrap: balance; }
             <div class="hero-stat-sub">NASA · Home Depot · IndiGo · +6 more</div>
           </div>
           <div class="hero-stat">
-            <div class="hero-stat-num">₹50K+</div>
+            <div class="hero-stat-num">₹46.2K</div>
             <div class="hero-stat-label">Bounties Earned</div>
-            <div class="hero-stat-sub">Across reward programs</div>
+            <div class="hero-stat-sub">6 confirmed payouts · ₹0 pending</div>
           </div>
         </div>
         <p class="hero-proof"><b>Com Olho</b> Global Rank 74 · #3 in Kerala · Top 1% · 88 reports · 64.79% acceptance</p>
@@ -1729,32 +1783,113 @@ h1, h2, h3, h4 { text-wrap: balance; }
       </ul>
     </div>
 
-    <h3 class="extra-label">Bounties &amp; acknowledgments</h3>
-    <div class="extra-grid">
-      <div class="extra-card">
-        <div class="extra-card-body">
-          <div class="extra-card-top">
-            <span class="severity severity-medium">Medium</span>
-            <span class="achievement-meta">2026</span>
-          </div>
-          <h4 class="achievement-title">Bug Bounty Reward (₹5,000)</h4>
-          <p class="achievement-org">Nykaa</p>
-          <p class="achievement-desc">Awarded for discovering and responsibly disclosing a security vulnerability.</p>
+    <div class="bounty-panel">
+      <div class="hof-head">
+        <div>
+          <h3 class="hof-title">Confirmed Bounties</h3>
+          <p class="hof-sub">6 confirmed payouts · ₹0 pending · median time to payout 92d 12h</p>
         </div>
-        <button type="button" class="achievement-thumb" data-img="public/images/nykaa-bounty.png" data-alt="Nykaa bug bounty report showing a ₹5,000 bounty given for a closed vulnerability" aria-label="View larger: Nykaa bug bounty reward confirmation">
-          <img src="public/images/nykaa-bounty.png" alt="" width="1900" height="457" loading="lazy" decoding="async">
-        </button>
+        <span class="hof-badge bounty-badge">₹46,200</span>
       </div>
-      <div class="extra-card no-thumb">
-        <div class="extra-card-body">
-          <div class="extra-card-top">
-            <span class="severity severity-critical">Critical</span>
-            <span class="achievement-meta">2025</span>
+      <ul class="bounty-grid">
+        <li class="bounty-card">
+          <div class="bounty-body">
+            <div class="bounty-top">
+              <span class="bounty-program">PayU · Elite</span>
+              <span class="bounty-amount">₹15,000</span>
+            </div>
+            <h4 class="bounty-title">Reflected Cross-Site Scripting (XSS) via firstname Parameter on securepayments.payu.in</h4>
+            <div class="bounty-foot">
+              <span class="severity severity-high">High</span>
+              <span>Report #10265</span>
+              <span class="bounty-date">28 Nov 2026</span>
+            </div>
           </div>
-          <h4 class="achievement-title">NCIIPC Acknowledgment</h4>
-          <p class="achievement-org">National Critical Information Infrastructure Protection Centre</p>
-          <p class="achievement-desc">Reported and acknowledged for 2 vulnerabilities in Indian Government websites.</p>
+        </li>
+        <li class="bounty-card">
+          <div class="bounty-body">
+            <div class="bounty-top">
+              <span class="bounty-program">PayU · Elite</span>
+              <span class="bounty-amount">₹15,000</span>
+            </div>
+            <h4 class="bounty-title">Unauthenticated Payment Status Manipulation (IDOR) via Missing Signature Validation on CBI_response.php Callback</h4>
+            <div class="bounty-foot">
+              <span class="severity severity-critical">Critical</span>
+              <span>Report #10264</span>
+              <span class="bounty-date">15 Sep 2026</span>
+            </div>
+          </div>
+        </li>
+        <li class="bounty-card">
+          <div class="bounty-body">
+            <div class="bounty-top">
+              <span class="bounty-program">Omega Healthcare · Elite</span>
+              <span class="bounty-amount">₹200</span>
+            </div>
+            <h4 class="bounty-title">CVE-2025-12101: Open Redirect in Citrix NetScaler Gateway at access.omegahms.com</h4>
+            <div class="bounty-foot">
+              <span>Report #13937</span>
+              <span class="bounty-date">29 Jul 2026</span>
+            </div>
+          </div>
+        </li>
+        <li class="bounty-card">
+          <div class="bounty-body">
+            <div class="bounty-top">
+              <span class="bounty-program">Omega Healthcare · Elite</span>
+              <span class="bounty-amount">₹10,000</span>
+            </div>
+            <h4 class="bounty-title">Unauthenticated Swagger UI + Employee PII Leak via getAvailableUsers on congruence.omegahms.com</h4>
+            <div class="bounty-foot">
+              <span>Report #13866</span>
+              <span class="bounty-date">14 Jul 2026</span>
+            </div>
+          </div>
+        </li>
+        <li class="bounty-card">
+          <div class="bounty-body">
+            <div class="bounty-top">
+              <span class="bounty-program">Maruti Suzuki · Elite</span>
+              <span class="bounty-amount">₹1,000</span>
+            </div>
+            <h4 class="bounty-title">Vulnerability Report: Unrestricted Google API Key Exposure</h4>
+            <div class="bounty-foot">
+              <span class="severity severity-high">High</span>
+              <span>Report #10170</span>
+              <span class="bounty-date">27 Apr 2026</span>
+            </div>
+          </div>
+        </li>
+        <li class="bounty-card has-thumb">
+          <div class="bounty-body">
+            <div class="bounty-top">
+              <span class="bounty-program">Nykaa · Private</span>
+              <span class="bounty-amount">₹5,000</span>
+            </div>
+            <h4 class="bounty-title">Unauthenticated Remote Read/Write Access to Marketing Campaign Configuration (IDOR &amp; Function Level Access Control Bypass)</h4>
+            <div class="bounty-foot">
+              <span class="severity severity-medium">Medium</span>
+              <span>Report #8554</span>
+              <span class="bounty-date">16 Apr 2026</span>
+            </div>
+          </div>
+          <button type="button" class="achievement-thumb bounty-thumb" data-img="public/images/nykaa-bounty.png" data-alt="Nykaa bug bounty report showing a ₹5,000 bounty given for a closed vulnerability" aria-label="View larger: Nykaa bug bounty reward confirmation">
+            <img src="public/images/nykaa-bounty.png" alt="" width="1900" height="457" loading="lazy" decoding="async">
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <h3 class="extra-label">Acknowledgment</h3>
+    <div class="extra-card no-thumb">
+      <div class="extra-card-body">
+        <div class="extra-card-top">
+          <span class="severity severity-critical">Critical</span>
+          <span class="achievement-meta">2025</span>
         </div>
+        <h4 class="achievement-title">NCIIPC Acknowledgment</h4>
+        <p class="achievement-org">National Critical Information Infrastructure Protection Centre</p>
+        <p class="achievement-desc">Reported and acknowledged for 2 vulnerabilities in Indian Government websites.</p>
       </div>
     </div>
     <p class="achievements-foot">Hall of Fame record and researcher profiles — <a href="https://cyber.comolho.com/researcher/profile/ajvad-n/" target="_blank" rel="noopener noreferrer">Com Olho <svg class="ext-ico" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a> <span aria-hidden="true">·</span> <a href="https://bugcrowd.com/h/ajvadn" target="_blank" rel="noopener noreferrer">Bugcrowd <svg class="ext-ico" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>
@@ -2115,7 +2250,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
   const D = {
     whoami: [ '<strong>ajvad</strong> — cybersecurity analyst &amp; bug bounty hunter', '<span style="color:var(--dim);font-size:12px;">from Malappuram, Kerala. Hunting across Indian gov &amp; private platforms.</span>' ],
     'skills --list': [ '<span class="terminal-bullet">›</span>Web app pentesting · Network security · Red teaming', '<span class="terminal-bullet">›</span>Python · Bash · Go · Burp Suite · Nuclei', '<span class="terminal-bullet">›</span>Social engineering · WiFi/IoT security · Subdomain recon' ],
-    achievements: [ '<span class="terminal-bullet">›</span><strong>14+</strong> confirmed findings · <strong>9×</strong> Hall of Fame', '<span class="terminal-bullet">›</span>Com Olho — Global Rank <strong>74</strong> · #3 Kerala · Top 1% · <strong>88</strong> reports', '<span class="terminal-bullet">›</span>Com Olho HOF — IndiGo · Omega Healthcare · PayU · Maruti Suzuki', '<span class="terminal-bullet">›</span>Max Healthcare · Sai Life Sciences · Nykaa', '<span class="terminal-bullet">›</span>Bugcrowd — NASA VDP · Home Depot VDE', '<span class="terminal-bullet">›</span><strong>₹50K+</strong> bounties · NCIIPC acknowledgment', '<span class="terminal-bullet">›</span>CEH · Google Cybersecurity · Submission Shogun L3 · Bounty Bee L2' ],
+    achievements: [ '<span class="terminal-bullet">›</span><strong>14+</strong> confirmed findings · <strong>9×</strong> Hall of Fame', '<span class="terminal-bullet">›</span>Com Olho — Global Rank <strong>74</strong> · #3 Kerala · Top 1% · <strong>88</strong> reports', '<span class="terminal-bullet">›</span>Com Olho HOF — IndiGo · Omega Healthcare · PayU · Maruti Suzuki', '<span class="terminal-bullet">›</span>Max Healthcare · Sai Life Sciences · Nykaa', '<span class="terminal-bullet">›</span>Bugcrowd — NASA VDP · Home Depot VDE', '<span class="terminal-bullet">›</span><strong>₹46,200</strong> confirmed bounties (6 payouts) · NCIIPC acknowledgment', '<span class="terminal-bullet">›</span>CEH · Google Cybersecurity · Submission Shogun L3 · Bounty Bee L2' ],
     contact: [ '<span class="terminal-bullet">›</span>Email: <strong>ajvadn0@gmail.com</strong>', '<span class="terminal-bullet">›</span>GitHub: <strong>github.com/Ajvadn</strong>', '<span class="terminal-bullet">›</span>LinkedIn: <strong>linkedin.com/in/ajvad-n</strong>' ],
     projects: [ '<span class="terminal-bullet">›</span><strong>Subdomain Hunter</strong> — automated subdomain enumeration &amp; recon', '<span class="terminal-bullet">›</span><strong>parm-fuzzer</strong> — URL gathering &amp; parameter fuzzing tool', '<span class="terminal-bullet">›</span><strong>Drooper</strong> — social engineering &amp; payload delivery toolkit', '<span class="terminal-bullet">›</span><strong>Deauther &amp; Evil Twin</strong> — WiFi security testing with ESP32' ],
     neofetch: [ '<span class="terminal-success">ajvad@cybersec</span>', '<span class="terminal-bullet">›</span><span class="terminal-info">OS:</span> Arch Linux · Kali', '<span class="terminal-bullet">›</span><span class="terminal-info">Shell:</span> zsh 5.9', '<span class="terminal-bullet">›</span><span class="terminal-info">Editor:</span> Neovim · VS Code', '<span class="terminal-bullet">›</span><span class="terminal-info">Focus:</span> Web sec · Red team · Bug bounty' ],

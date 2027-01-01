@@ -903,53 +903,77 @@ h1, h2, h3, h4 { text-wrap: balance; }
 }
 
 /* ─── ═══ ACHIEVEMENTS ═══ ─── */
-.achievements-list { display: flex; flex-direction: column; gap: 2px; }
-.achievement-item {
-  display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) auto 112px;
-  gap: 16px;
-  align-items: start;
-  padding: 20px 22px;
+.hof-panel {
+  padding: clamp(16px, 2vw, 22px);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.achievement-item.no-thumb { grid-template-columns: 32px minmax(0, 1fr) auto; }
-.achievement-item:hover {
-  background: var(--elevated);
-  border-color: rgba(143,143,255,0.22);
+.hof-head {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; margin-bottom: 16px;
 }
-.achievement-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 6px; }
-.achievement-dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-.achievement-line {
-  width: 1px; flex: 1; min-height: 16px;
-  background: rgba(255,255,255,0.05);
-  margin-top: 4px;
-}
-.achievement-content { min-width: 0; }
-.achievement-title {
+.hof-title {
   font-family: var(--font-display);
-  font-size: 16px; font-weight: 700;
-  color: var(--fg); margin: 0 0 2px;
-  transition: color 0.2s;
+  font-size: clamp(20px, 2vw, 24px); font-weight: 700;
+  line-height: 1.2; color: var(--fg); margin: 0 0 4px;
 }
-.achievement-item:hover .achievement-title { color: var(--accent-ink); }
-.achievement-org {
-  font-family: var(--font-mono);
-  font-size: 12px; color: var(--accent-ink); margin: 0 0 6px;
+.hof-sub {
+  margin: 0;
+  font-family: var(--font-mono); font-size: 11.5px; line-height: 1.5;
+  color: var(--muted);
 }
-.achievement-desc {
-  font-size: 14px; color: var(--muted); line-height: 1.6; margin: 0;
+.hof-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1px solid rgba(143,143,255,0.35);
+  background: rgba(92,92,255,0.14);
+  color: var(--accent-ink);
+  font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  white-space: nowrap;
 }
-.achievement-meta {
-  font-family: var(--font-mono);
-  font-size: 11px; color: var(--dim);
-  white-space: nowrap; padding-top: 4px;
+.hof-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.hof-card {
+  display: flex; flex-direction: column;
+  min-height: 116px; padding: 15px;
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.hof-card-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 8px; margin-bottom: 8px;
+}
+.hof-card-top .severity { margin-bottom: 0; }
+.hof-year {
+  font-family: var(--font-mono); font-size: 10.5px;
+  color: var(--dim); white-space: nowrap;
+}
+.hof-name {
+  font-family: var(--font-display);
+  font-size: 15.5px; font-weight: 700; line-height: 1.35;
+  color: var(--fg); margin: 0 0 10px;
+}
+.hof-card-foot {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 10px; margin-top: auto;
+}
+.hof-chips {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px; min-width: 0;
+}
+.hof-chips .severity { margin-bottom: 0; }
+.hof-reward {
+  display: inline-flex; padding: 2px 8px; border-radius: 4px;
+  font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  background: rgba(16,185,129,0.14); color: #34d399;
+  white-space: nowrap;
 }
 .severity {
   display: inline-flex;
@@ -977,6 +1001,8 @@ h1, h2, h3, h4 { text-wrap: balance; }
   background: rgba(34,197,94,0.15);
   color: #22c55e;
 }
+.severity-platform { background: rgba(92,92,255,0.16); color: #a5a5ff; }
+.severity-platform.severity-bugcrowd { background: rgba(242,94,41,0.14); color: #ff9b73; }
 .achievement-thumb {
   display: block; width: 112px; height: 76px; padding: 0;
   border-radius: 8px; overflow: hidden;
@@ -987,12 +1013,72 @@ h1, h2, h3, h4 { text-wrap: balance; }
 .achievement-thumb:hover { opacity: 0.9; border-color: rgba(143,143,255,0.45); }
 .achievement-thumb:active { transform: scale(0.98); }
 .achievement-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.achievement-thumb.hof-thumb { width: 72px; height: 54px; }
+.extra-label {
+  margin: 20px 0 10px;
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim);
+}
+.extra-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.extra-card {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px; align-items: start;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.extra-card.no-thumb { grid-template-columns: minmax(0, 1fr); }
+.extra-card:hover {
+  background: var(--elevated);
+  border-color: rgba(143,143,255,0.22);
+}
+.extra-card-body { min-width: 0; }
+.extra-card-top {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 8px;
+}
+.extra-card-top .severity { margin-bottom: 0; }
+.extra-card .achievement-thumb { width: 104px; height: 70px; align-self: start; }
+.achievement-title {
+  font-family: var(--font-display);
+  font-size: 16px; font-weight: 700;
+  color: var(--fg); margin: 0 0 2px;
+  transition: color 0.2s;
+}
+.extra-card:hover .achievement-title { color: var(--accent-ink); }
+.achievement-org {
+  font-family: var(--font-mono);
+  font-size: 12px; color: var(--accent-ink); margin: 0 0 6px;
+}
+.achievement-desc {
+  font-size: 13.5px; color: var(--muted); line-height: 1.6; margin: 0;
+}
+.achievement-meta {
+  font-family: var(--font-mono);
+  font-size: 11px; color: var(--dim); white-space: nowrap;
+}
 
-@media (max-width: 800px) {
-  .achievement-item { grid-template-columns: 24px minmax(0, 1fr) 72px; gap: 12px; padding: 18px 16px; }
-  .achievement-item.no-thumb { grid-template-columns: 24px minmax(0, 1fr); }
-  .achievement-meta { display: none; }
-  .achievement-thumb { width: 72px; height: 54px; }
+@media (max-width: 820px) {
+  .hof-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hof-card:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 540px) {
+  .hof-head { flex-direction: column; gap: 10px; }
+  .hof-grid { grid-template-columns: 1fr; }
+  .hof-card { min-height: 0; }
+  .hof-card:last-child { grid-column: auto; }
+  .extra-grid { grid-template-columns: 1fr; }
+  .extra-card {
+    grid-template-columns: minmax(0, 1fr) 84px;
+    gap: 12px; padding: 14px;
+  }
+  .extra-card.no-thumb { grid-template-columns: minmax(0, 1fr); }
+  .extra-card .achievement-thumb { width: 84px; height: 60px; }
 }
 
 /* ─── ═══ PROJECTS ═══ ─── */
@@ -1529,128 +1615,125 @@ h1, h2, h3, h4 { text-wrap: balance; }
         </span>
       </span>
     </a>
-    <div class="achievements-list reveal-stagger">
-      <div class="achievement-item">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-critical">Critical</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">Max Healthcare</p>
-          <p class="achievement-desc">Recognized in the Max Healthcare Hall of Fame for identifying and reporting critical security vulnerabilities.</p>
+    <div class="hof-panel">
+      <div class="hof-head">
+        <div>
+          <h3 class="hof-title">Hall of Fame</h3>
+          <p class="hof-sub">9 recognitions — 7 on Com Olho and 2 on Bugcrowd</p>
         </div>
-        <span class="achievement-meta">2026</span>
-        <button type="button" class="achievement-thumb" data-img="public/images/max-hc-hof.jpg" data-alt="Max Healthcare Hall of Fame list on Com Olho with AJVAD N. ranked #69 highlighted" aria-label="View larger: Max Healthcare Hall of Fame recognition">
-          <img src="public/images/max-hc-hof.jpg" alt="" width="1041" height="917" loading="lazy" decoding="async">
-        </button>
+        <span class="hof-badge">9× HOF</span>
       </div>
-      <div class="achievement-item">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-high">High</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">Nykaa</p>
-          <p class="achievement-desc">Acknowledged in the Nykaa Hall of Fame for responsible disclosure of security flaws.</p>
-        </div>
-        <span class="achievement-meta">2026</span>
-        <button type="button" class="achievement-thumb" data-img="public/images/nykaa-hof.jpg" data-alt="Nykaa Hall of Fame list on Com Olho with AJVAD N. ranked #13 highlighted" aria-label="View larger: Nykaa Hall of Fame recognition">
-          <img src="public/images/nykaa-hof.jpg" alt="" width="1348" height="687" loading="lazy" decoding="async">
-        </button>
-      </div>
-      <div class="achievement-item">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-medium">Medium</span>
-          <h3 class="achievement-title">Bug Bounty Reward (₹5,000)</h3>
+      <ul class="hof-grid">
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform">Com Olho</span>
+            <span class="hof-year">2026</span>
+          </div>
+          <h4 class="hof-name">Max Healthcare</h4>
+          <div class="hof-card-foot">
+            <div class="hof-chips"><span class="severity severity-critical">Critical</span></div>
+            <button type="button" class="achievement-thumb hof-thumb" data-img="public/images/max-hc-hof.jpg" data-alt="Max Healthcare Hall of Fame list on Com Olho with AJVAD N. ranked #69 highlighted" aria-label="View larger: Max Healthcare Hall of Fame recognition">
+              <img src="public/images/max-hc-hof.jpg" alt="" width="1041" height="917" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform">Com Olho</span>
+            <span class="hof-year">2026</span>
+          </div>
+          <h4 class="hof-name">Nykaa</h4>
+          <div class="hof-card-foot">
+            <div class="hof-chips"><span class="severity severity-high">High</span></div>
+            <button type="button" class="achievement-thumb hof-thumb" data-img="public/images/nykaa-hof.jpg" data-alt="Nykaa Hall of Fame list on Com Olho with AJVAD N. ranked #13 highlighted" aria-label="View larger: Nykaa Hall of Fame recognition">
+              <img src="public/images/nykaa-hof.jpg" alt="" width="1348" height="687" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform">Com Olho</span>
+            <span class="hof-year">2026</span>
+          </div>
+          <h4 class="hof-name">Maruti Suzuki</h4>
+          <div class="hof-card-foot">
+            <div class="hof-chips"><span class="severity severity-high">High</span><span class="hof-reward">₹1,000 bounty</span></div>
+            <button type="button" class="achievement-thumb hof-thumb" data-img="public/images/hall-of-fame-on-maruthi-suzuki.png" data-alt="Maruti Suzuki India Limited Hall of Fame list on Com Olho with AJVAD N. ranked #26" aria-label="View larger: Maruti Suzuki Hall of Fame recognition">
+              <img src="public/images/hall-of-fame-on-maruthi-suzuki.png" alt="" width="768" height="699" loading="lazy" decoding="async">
+            </button>
+          </div>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform">Com Olho</span>
+            <span class="hof-year">Jun 2026</span>
+          </div>
+          <h4 class="hof-name">IndiGo</h4>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform">Com Olho</span>
+            <span class="hof-year">Jun 2026</span>
+          </div>
+          <h4 class="hof-name">Omega Healthcare Management Services</h4>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform">Com Olho</span>
+            <span class="hof-year">Mar 2026</span>
+          </div>
+          <h4 class="hof-name">PayU</h4>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform">Com Olho</span>
+            <span class="hof-year">Jan 2026</span>
+          </div>
+          <h4 class="hof-name">Sai Life Sciences</h4>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform severity-bugcrowd">Bugcrowd</span>
+            <span class="hof-year">VDP</span>
+          </div>
+          <h4 class="hof-name">NASA Vulnerability Disclosure Program</h4>
+        </li>
+        <li class="hof-card">
+          <div class="hof-card-top">
+            <span class="severity severity-platform severity-bugcrowd">Bugcrowd</span>
+            <span class="hof-year">VDE</span>
+          </div>
+          <h4 class="hof-name">Home Depot Vulnerability Disclosure Engagement</h4>
+        </li>
+      </ul>
+    </div>
+
+    <h3 class="extra-label">Bounties &amp; acknowledgments</h3>
+    <div class="extra-grid">
+      <div class="extra-card">
+        <div class="extra-card-body">
+          <div class="extra-card-top">
+            <span class="severity severity-medium">Medium</span>
+            <span class="achievement-meta">2026</span>
+          </div>
+          <h4 class="achievement-title">Bug Bounty Reward (₹5,000)</h4>
           <p class="achievement-org">Nykaa</p>
           <p class="achievement-desc">Awarded for discovering and responsibly disclosing a security vulnerability.</p>
         </div>
-        <span class="achievement-meta">2026</span>
         <button type="button" class="achievement-thumb" data-img="public/images/nykaa-bounty.png" data-alt="Nykaa bug bounty report showing a ₹5,000 bounty given for a closed vulnerability" aria-label="View larger: Nykaa bug bounty reward confirmation">
           <img src="public/images/nykaa-bounty.png" alt="" width="1900" height="457" loading="lazy" decoding="async">
         </button>
       </div>
-      <div class="achievement-item">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-high">High</span>
-          <h3 class="achievement-title">Hall of Fame &amp; Bounty</h3>
-          <p class="achievement-org">Maruti Suzuki</p>
-          <p class="achievement-desc">Recognized in the Maruti Suzuki Hall of Fame and awarded ₹1,000 for responsible disclosure.</p>
-        </div>
-        <span class="achievement-meta">2026</span>
-        <button type="button" class="achievement-thumb" data-img="public/images/hall-of-fame-on-maruthi-suzuki.png" data-alt="Maruti Suzuki India Limited Hall of Fame list on Com Olho with AJVAD N. ranked #26" aria-label="View larger: Maruti Suzuki Hall of Fame recognition">
-          <img src="public/images/hall-of-fame-on-maruthi-suzuki.png" alt="" width="768" height="699" loading="lazy" decoding="async">
-        </button>
-      </div>
-      <div class="achievement-item no-thumb">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-platform">Com Olho</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">IndiGo</p>
-          <p class="achievement-desc">Recognized in the IndiGo Security Reward Program Hall of Fame.</p>
-        </div>
-        <span class="achievement-meta">Jun 2026</span>
-      </div>
-      <div class="achievement-item no-thumb">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-platform">Com Olho</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">Omega Healthcare Management Services</p>
-          <p class="achievement-desc">Recognized in the Omega Healthcare Responsible Disclosure Program Hall of Fame.</p>
-        </div>
-        <span class="achievement-meta">Jun 2026</span>
-      </div>
-      <div class="achievement-item no-thumb">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-platform">Com Olho</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">PayU</p>
-          <p class="achievement-desc">Recognized in the PayU Bug Bounty Program Hall of Fame.</p>
-        </div>
-        <span class="achievement-meta">Mar 2026</span>
-      </div>
-      <div class="achievement-item no-thumb">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-platform">Com Olho</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">Sai Life Sciences</p>
-          <p class="achievement-desc">Recognized in the Sai Life Sciences Responsible Disclosure Program Hall of Fame.</p>
-        </div>
-        <span class="achievement-meta">Jan 2026</span>
-      </div>
-      <div class="achievement-item no-thumb">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-platform">Bugcrowd</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">NASA Vulnerability Disclosure Program</p>
-          <p class="achievement-desc">Recognized for a valid vulnerability disclosure submission to NASA's Vulnerability Disclosure Program, listed in the Bugcrowd Hall of Fame.</p>
-        </div>
-        <span class="achievement-meta">VDP</span>
-      </div>
-      <div class="achievement-item no-thumb">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div><div class="achievement-line"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-platform">Bugcrowd</span>
-          <h3 class="achievement-title">Hall of Fame</h3>
-          <p class="achievement-org">Home Depot Vulnerability Disclosure Engagement</p>
-          <p class="achievement-desc">Recognized for a valid vulnerability disclosure submission to the Home Depot Vulnerability Disclosure Engagement, listed in the Bugcrowd Hall of Fame.</p>
-        </div>
-        <span class="achievement-meta">VDE</span>
-      </div>
-      <div class="achievement-item no-thumb">
-        <div class="achievement-dot-col"><div class="achievement-dot"></div></div>
-        <div class="achievement-content">
-          <span class="severity severity-critical">Critical</span>
-          <h3 class="achievement-title">NCIIPC Acknowledgment</h3>
+      <div class="extra-card no-thumb">
+        <div class="extra-card-body">
+          <div class="extra-card-top">
+            <span class="severity severity-critical">Critical</span>
+            <span class="achievement-meta">2025</span>
+          </div>
+          <h4 class="achievement-title">NCIIPC Acknowledgment</h4>
           <p class="achievement-org">National Critical Information Infrastructure Protection Centre</p>
           <p class="achievement-desc">Reported and acknowledged for 2 vulnerabilities in Indian Government websites.</p>
         </div>
-        <span class="achievement-meta">2025</span>
       </div>
     </div>
     <p class="achievements-foot">Hall of Fame record and researcher profiles — <a href="https://cyber.comolho.com/researcher/profile/ajvad-n/" target="_blank" rel="noopener noreferrer">Com Olho <svg class="ext-ico" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a> <span aria-hidden="true">·</span> <a href="https://bugcrowd.com/h/ajvadn" target="_blank" rel="noopener noreferrer">Bugcrowd <svg class="ext-ico" aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></p>

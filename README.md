@@ -51,7 +51,7 @@ A dark, terminal-styled portfolio showcasing bug bounty work, Hall of Fame recog
 
 - **Static single-page site:** root [`index.html`](index.html) with inline CSS and vanilla JavaScript (no build step)
 - **Assets:** self-hosted fonts in `public/fonts/`, images and PDFs in `public/`
-- **Hosting:** [Vercel](https://vercel.com) static deployment (`vercel.json`); a GitHub Pages workflow is also included in `.github/workflows/deploy.yml`
+- **Hosting:** [Vercel](https://vercel.com) static deployment (`vercel.json`) — the live deploy target
 
 > The `src/` directory contains legacy Astro/React sources that are **not** used by the current deployment. All live content, styles, and scripts are in `index.html`.
 
@@ -70,7 +70,6 @@ A dark, terminal-styled portfolio showcasing bug bounty work, Hall of Fame recog
 │   ├── docs/               # Certificates & resume PDFs
 │   └── screenshots/        # README previews
 ├── src/                    # Legacy Astro sources (unused by current deploy)
-├── .github/workflows/deploy.yml
 ├── .vercelignore           # Keeps internal repo files out of the deployment
 └── vercel.json
 ```
@@ -92,10 +91,11 @@ Then open [http://localhost:8123/](http://localhost:8123/).
 Page copy, design tokens, and scripts all live in `index.html`:
 
 1. **Hero** — name, positioning line, stats, CTA buttons
-2. **About** — interactive terminal (`help` lists commands)
-3. **Experience / Education**
-4. **Achievements** — Hall of Fame grid, confirmed bounty payouts, and lightbox proof screenshots
-5. **Projects / Certifications / Contact**
+2. **Selected Work** — compact non-sensitive impact strip linked to verified proof
+3. **About** — interactive terminal (`help` lists commands)
+4. **Experience / Education**
+5. **Achievements** — Hall of Fame grid, confirmed bounty payouts, and lightbox proof screenshots
+6. **Projects / Certifications / Contact**
 
 When adding a new Hall of Fame entry, keep facts tied to a public source (Com Olho or Bugcrowd) and update the count consistently across the hero badge, stats, meta tags, JSON-LD, and terminal `achievements` output.
 

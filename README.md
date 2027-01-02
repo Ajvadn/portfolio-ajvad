@@ -49,7 +49,7 @@ A dark, terminal-styled portfolio showcasing bug bounty work, Hall of Fame recog
 
 ## 🛠️ Tech Stack
 
-- **Static single-page site:** root [`index.html`](index.html) with inline CSS and vanilla JavaScript (no build step)
+- **Static site:** root [`index.html`](index.html) with inline CSS and vanilla JavaScript (no build step), plus [`case-studies/index.html`](case-studies/index.html)
 - **Assets:** self-hosted fonts in `public/fonts/`, images and PDFs in `public/`
 - **Hosting:** [Vercel](https://vercel.com) static deployment (`vercel.json`) — the live deploy target
 
@@ -60,9 +60,11 @@ A dark, terminal-styled portfolio showcasing bug bounty work, Hall of Fame recog
 ```text
 /
 ├── index.html              # Live single-page portfolio (inline CSS + JS)
+├── case-studies/
+│   └── index.html          # Non-sensitive case studies page
 ├── favicon.ico             # Browser fallback icon
 ├── robots.txt              # Crawler rules
-├── sitemap.xml             # Sitemap
+├── sitemap.xml             # Sitemap (homepage + case studies)
 ├── public/
 │   ├── favicon.svg
 │   ├── fonts/
@@ -98,6 +100,14 @@ Page copy, design tokens, and scripts all live in `index.html`:
 6. **Projects / Certifications / Contact**
 
 When adding a new Hall of Fame entry, keep facts tied to a public source (Com Olho or Bugcrowd) and update the count consistently across the hero badge, stats, meta tags, JSON-LD, and terminal `achievements` output.
+
+## 🔎 SEO & Indexing
+
+- `index.html` and `case-studies/index.html` include unique titles/descriptions, canonical URLs, Open Graph/Twitter tags, and JSON-LD.
+- `robots.txt` allows crawling and points to `https://portfolio-ajvad-n.vercel.app/sitemap.xml`.
+- `sitemap.xml` lists both pages; update the `lastmod` date when content changes.
+- **Google Search Console:** verify the site property, submit the sitemap URL, and use **Request Indexing** for `/` and `/case-studies/`.
+- Keep public backlinks pointing to the site from LinkedIn, GitHub, Bugcrowd, Com Olho, and Instagram profiles.
 
 ## 📄 License
 

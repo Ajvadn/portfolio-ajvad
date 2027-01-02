@@ -2,6 +2,7 @@
 # This keeps internal files (src/, README, lockfiles, design handoff, session notes, etc.) out of deployments.
 /*
 !index.html
+!case-studies
 !favicon.ico
 !robots.txt
 !sitemap.xml
